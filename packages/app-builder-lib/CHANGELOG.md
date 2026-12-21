@@ -1,5 +1,28 @@
 # app-builder-lib
 
+## 27.0.0-alpha.19
+### Major Changes
+
+- Fix(msi): fail an `arm64` `msi` or `msiWrapped` build with the legacy WiX bundle instead of building an x64 MSI (#10765) _[`#10774`](https://github.com/electron-userland/electron-builder/pull/10774) [`73cea80`](https://github.com/electron-userland/electron-builder/commit/73cea80c6b8863ab56263ec67cebf1fc4da8c297)_
+
+  BREAKING CHANGE: with `toolsets.wix: "0.0.0"` (the WiX 4.0.0.5512 preview, which has no arm64), an `arm64` MSI build now fails with an `InvalidConfigurationError` that names the toolset, instead of silently packaging the arm64 app in an x64 MSI. Remove the pin or set `toolsets.wix: "latest"` to build a native arm64 MSI with WiX 3.14.1, or build the MSI for x64 only. x64 and ia32 builds with the legacy bundle are unchanged. See https://www.electron.build/docs/migration/v27-build-changes#msi-arm64-requires-wix-3
+
+### Patch Changes
+
+
+<details><summary>Updated 2 dependencies</summary>
+
+<small>
+
+
+
+</small>
+
+- `dmg-builder@27.0.0-alpha.19`
+- `electron-builder-squirrel-windows@27.0.0-alpha.19`
+
+</details>
+
 ## 27.0.0-alpha.18
 ### Major Changes
 

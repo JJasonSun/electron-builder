@@ -1,3 +1,21 @@
+# [27.0.0-alpha.19](https://github.com/electron-userland/electron-builder/compare/electron-builder@27.0.0-alpha.18...electron-builder@27.0.0-alpha.19) (2026-12-21)
+
+## electron-builder@27.0.0-alpha.19
+
+### Major Changes
+
+- Fix(msi): fail an `arm64` `msi` or `msiWrapped` build with the legacy WiX bundle instead of building an x64 MSI (#10765) _[`#10774`](https://github.com/electron-userland/electron-builder/pull/10774) [`73cea80`](https://github.com/electron-userland/electron-builder/commit/73cea80c6b8863ab56263ec67cebf1fc4da8c297)_ — `app-builder-lib`
+
+  BREAKING CHANGE: with `toolsets.wix: "0.0.0"` (the WiX 4.0.0.5512 preview, which has no arm64), an `arm64` MSI build now fails with an `InvalidConfigurationError` that names the toolset, instead of silently packaging the arm64 app in an x64 MSI. Remove the pin or set `toolsets.wix: "latest"` to build a native arm64 MSI with WiX 3.14.1, or build the MSI for x64 only. x64 and ia32 builds with the legacy bundle are unchanged. See https://www.electron.build/docs/migration/v27-build-changes#msi-arm64-requires-wix-3
+
+## electron-updater@7.0.0-alpha.18
+
+### Patch Changes
+
+- Fix(updater): the exported `autoUpdater` behaves like the updater it stands for: `instanceof`, the `in` operator, `Object.keys`, property descriptors and repeated reads of a method give the same results as on that updater; methods stay bound to the export, so `setInterval(autoUpdater.checkForUpdates, ms)` keeps working and a listener added with `autoUpdater.quitAndInstall` can be removed with it _[`#10795`](https://github.com/electron-userland/electron-builder/pull/10795) [`acc9f45`](https://github.com/electron-userland/electron-builder/commit/acc9f458ec821e5b8a563a0b8abc279de1e241d8)_
+
+
+
 # [27.0.0-alpha.18](https://github.com/electron-userland/electron-builder/compare/electron-builder@27.0.0-alpha.17...electron-builder@27.0.0-alpha.18) (2026-12-17)
 
 ## electron-builder@27.0.0-alpha.18

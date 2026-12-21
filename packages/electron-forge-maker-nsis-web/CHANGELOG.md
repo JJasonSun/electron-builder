@@ -1,5 +1,21 @@
 # electron-forge-maker-nsis-web
 
+## 27.0.0-alpha.19
+### Patch Changes
+
+
+<details><summary>Updated 1 dependency</summary>
+
+<small>
+
+[`73cea80`](https://github.com/electron-userland/electron-builder/commit/73cea80c6b8863ab56263ec67cebf1fc4da8c297)
+
+</small>
+
+- `app-builder-lib@27.0.0-alpha.19`
+
+</details>
+
 ## 27.0.0-alpha.18
 ### Patch Changes
 
